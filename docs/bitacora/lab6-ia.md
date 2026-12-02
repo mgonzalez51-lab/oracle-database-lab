@@ -112,4 +112,26 @@ docker exec oralab-26ai du -sh /opt/oracle/oradata/* /opt/oracle/oradata/FREE/* 
 - **Dónde lo usé (parte, script o pregunta): ** A.5
 - **Propósito (para qué lo necesitaba):** hacer un comprobación general de la copia de docker y dar una explicación de su creciemiento.
 - **Qué hace (con mis palabras; línea a línea si es SQL corto): ** 1. hace un listado de las copias que hay pero no entra en ellas y se guarda en la variable la más reciente porque le nombre empieza por fecha, 2. se comprueba la huella SHA-256 que tiene cada archivo y lo compara con la anterior, 3. es una comparación del tamaño y com ha crecido, 4. se usa para ver la cantidad de veces que que hay una linea que empieza por FILE en el inventario, 5. es para comprobar el tamaño de las carpetas y archivos se miran los 8 mayores para saber donde esta el crecimiento en el contenedor y ver si tiene sentido que en ese caso si porque es el archivelog
-- **Evidencia de ejecución (archivo de docs/bitacora/lab6/evidencia con mi cabecera):** 20261202T163547Z_00x-verificar-copia.script.log
+- **Evidencia de ejecución (archivo de docs/bitacora/lab6/evidencia con mi cabecera):** docs/bitacora/lab6/evidencia/script/20261202T163547Z_00x-verificar-copia.script.log
+
+# Apartado B
+
+## Entrada 1
+- **Herramienta:** Claude
+- **Prompt (literal, copiado tal cual):**
+```Si, dame el sql
+
+```
+- **Código recibido (el fragmento, o la ruta del archivo donde está):**
+```sql
+scripts/lab6/01x-turno-detalle.sql
+
+```
+- **Dónde lo usé (parte, script o pregunta): ** B.1 y B.2
+- **Propósito (para qué lo necesitaba):** Lo importante es conocer el porque de los errores y así poder dar una explicación al crecimiento así sabemos que automatización se procesa.
+- **Qué hace (con mis palabras; línea a línea si es SQL corto): ** 
+1. Comprueba que la evidencia tenga el nombre que deberia.
+2. hace una lectura del alert log es decir de la tabla que tenemos V$DIAG_ALERT_EXT y recoge las últimas 24 horas de ahí saca los ORA para comprobar los errores y con un regex se imprime el mensaje.
+3. Primero V$RECOVERY_FILE_DEST mira cual es el límite de FRA, lo que se puede usar y lo que se puede recuperar y luego V$RECOVERY_AREA_USAGE hace una repartición por tipo.
+4. hace un comprobación para saber cuando se han ejecutado las tareas de mantenimiento automaticas y si han finalizado bien.
+- **Evidencia de ejecución (archivo de docs/bitacora/lab6/evidencia con mi cabecera):** docs/bitacora/lab6/evidencia/script/20261202T165552Z_01x-turno-detalle.script.log
