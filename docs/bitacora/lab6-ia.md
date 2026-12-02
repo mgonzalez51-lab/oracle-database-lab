@@ -25,7 +25,8 @@ Si he usado IA.
 ## Entrada 1
 - **Herramienta:** Claude
 - **Prompt (literal, copiado tal cual):**
-```vamos a empezar la práctica desde 0 quiero que tengamos en cuenta lo que se comenta en la rúbrica de evaluación, lo que vamos a hacer es que me vas a guiar en la práctica siguiendo los pasado del pdf y explicándome lo pasos adicionales que harías para entender todo lo que se esta haciendo con el comando que se podría ejecutar y el porque luego yo decidiré como hago esos pasos adicionales ya que siguiendo lo que se dice sobre el uso de la ia es como se tiene que hacer pero así lo hago de forma interactiva.
+```text
+vamos a empezar la práctica desde 0 quiero que tengamos en cuenta lo que se comenta en la rúbrica de evaluación, lo que vamos a hacer es que me vas a guiar en la práctica siguiendo los pasado del pdf y explicándome lo pasos adicionales que harías para entender todo lo que se esta haciendo con el comando que se podría ejecutar y el porque luego yo decidiré como hago esos pasos adicionales ya que siguiendo lo que se dice sobre el uso de la ia es como se tiene que hacer pero así lo hago de forma interactiva.
 
 ```
 - **Código recibido (el fragmento, o la ruta del archivo donde está):**
@@ -43,8 +44,8 @@ ls -1d backups/*
 ## Entrada 2
 - **Herramienta:** Claude
 - **Prompt (literal, copiado tal cual):**
-```Captura.
-
+```text
+(sin texto: envié las capturas)
 ```
 - **Código recibido (el fragmento, o la ruta del archivo donde está):**
 ```bash
@@ -62,8 +63,8 @@ echo "$EVID_LAB6"; type ts
 ## Entrada 3
 - **Herramienta:** Claude
 - **Prompt (literal, copiado tal cual):**
-```Captura.
-
+```text
+(sin texto: envié las capturas)
 ```
 - **Código recibido (el fragmento, o la ruta del archivo donde está):**
 ```bash
@@ -80,8 +81,8 @@ docker exec oralab-26ai tail -6 /opt/oracle/product/26ai/dbhomeFree/sqlplus/admi
 ## Entrada 4
 - **Herramienta:** Claude
 - **Prompt (literal, copiado tal cual):**
-```Captura.
-
+```text
+(sin texto: envié las capturas)
 ```
 - **Código recibido (el fragmento, o la ruta del archivo donde está):**
 ```bash
@@ -98,8 +99,8 @@ python3 scripts/ops/autoria.py --alumno "$(set -a; . config/.env >/dev/null 2>&1
 ## Entrada 5
 - **Herramienta:** Claude
 - **Prompt (literal, copiado tal cual):**
-```Captura.
-
+```text
+(sin texto: envié las capturas)
 ```
 - **Código recibido (el fragmento, o la ruta del archivo donde está):**
 ```bash
@@ -116,11 +117,11 @@ docker exec oralab-26ai du -sh /opt/oracle/oradata/* /opt/oracle/oradata/FREE/* 
 
 # Apartado B
 
-## Entrada 1
+## Entrada 6
 - **Herramienta:** Claude
 - **Prompt (literal, copiado tal cual):**
-```Si, dame el sql
-
+```text
+Si, dame el sql
 ```
 - **Código recibido (el fragmento, o la ruta del archivo donde está):**
 ```sql
@@ -135,3 +136,74 @@ scripts/lab6/01x-turno-detalle.sql
 3. Primero V$RECOVERY_FILE_DEST mira cual es el límite de FRA, lo que se puede usar y lo que se puede recuperar y luego V$RECOVERY_AREA_USAGE hace una repartición por tipo.
 4. hace un comprobación para saber cuando se han ejecutado las tareas de mantenimiento automaticas y si han finalizado bien.
 - **Evidencia de ejecución (archivo de docs/bitacora/lab6/evidencia con mi cabecera):** docs/bitacora/lab6/evidencia/script/20261202T165552Z_01x-turno-detalle.script.log
+
+# Apartado C
+
+## Entrada 7
+- **Herramienta:** Claude
+- **Prompt (literal, copiado tal cual):**
+```text
+(sin texto: envié la captura del commit de la Parte B)
+```
+- **Código recibido (el fragmento, o la ruta del archivo donde está):**
+```bash
+{ bash scripts/ops/cabecera.sh 02x-spfile-previo; printf '%s\n' "SET LINESIZE 120 PAGESIZE 50 FEEDBACK OFF" "COLUMN name FORMAT A28" "COLUMN value FORMAT A20" "SELECT name, NVL(value, '(sin fijar)') AS value, isspecified FROM v\$spparameter WHERE name IN ('db_files', 'processes', 'sort_area_size', 'undo_retention', 'resumable_timeout') ORDER BY name;" | docker exec -i oralab-26ai sqlplus -s / as sysdba; } | tee "$EVID_LAB6/script/$(ts)_02x-spfile-previo.script.log"
+```
+- **Dónde lo usé (parte, script o pregunta): ** C.1
+- **Propósito (para qué lo necesitaba):** hacer una comprobación antes de lanzar el script para verificar que se cumple con la base que deberia tener, porque viene de los Labs 3 a 5 y no de una imagen nueva.
+- **Qué hace (con mis palabras; línea a línea si es SQL corto): ** 
+1. Comprueba los nombres exactos de las cuatro evidencias de la Parte C con ls "$EVID_LAB6"/script/*_02*. Los he puesto a partir de la hora de la cabecera y pueden variar en un segundo.
+2. printf '%s\n' "…" "…" imprime cada argumento en una línea: así se genera un pequeño script SQL sin crear un archivo, y se pasa por tubería a sqlplus -s / as sysdba dentro del contenedor (-s silencioso, / as sysdba autenticación del sistema operativo, sin contraseña).
+3. v\$spparameter: es para evitar que se expanda el parametro.
+4. V$SPPARAMETER muestra lo que hay en el SPFILE y ISSPECIFIED = TRUE significa que alguien lo ha dejado fijado. NVL(value, '(sin fijar)') deja un texto que se puede leer cuando el texto es nulo.
+- **Evidencia de ejecución (archivo de docs/bitacora/lab6/evidencia con mi cabecera):** docs/bitacora/lab6/evidencia/script/20261202T174850Z_02x-spfile-previo.script.log
+
+## Entrada 8
+- **Herramienta:** Claude
+- **Prompt (literal, copiado tal cual):**
+```text
+(sin texto: envié la captura de la salida de 02x-spfile-previo)
+```
+- **Código recibido (el fragmento, o la ruta del archivo donde está):**
+```bash
+bash scripts/lab6/02-pfile-so.sh comparar | tee "$EVID_LAB6/script/$(ts)_02-pfile-comparar.script.log"
+```
+- **Dónde lo usé (parte, script o pregunta): ** C.1
+- **Propósito (para qué lo necesitaba):** Solo se ha ñadido el tee para que se guarde la salida
+- **Qué hace (con mis palabras; línea a línea si es SQL corto): ** 
+es para que además de guardar los PFILE haga un recuento de las lineas y un listado de los PFILE del SPFILE
+- **Evidencia de ejecución (archivo de docs/bitacora/lab6/evidencia con mi cabecera):** docs/bitacora/lab6/evidencia/script/20261202T175006Z_02-pfile-comparar.script.log
+
+## Entrada 9
+- **Herramienta:** Claude
+- **Prompt (literal, copiado tal cual):**
+```text
+(sin texto: envié las capturas de 02-parametros y de 02-pfile-so.sh comparar)
+```
+- **Código recibido (el fragmento, o la ruta del archivo donde está):**
+```bash
+{ bash scripts/ops/cabecera.sh 02x-estados-previo; printf '%s\n' "SET LINESIZE 120 PAGESIZE 50 FEEDBACK OFF" "COLUMN con_name FORMAT A12" "COLUMN state FORMAT A10" "SELECT con_name, state FROM cdb_pdb_saved_states;" "SELECT COUNT(*) AS sesiones_usuario_freepdb1 FROM v\$session s JOIN v\$containers c ON c.con_id = s.con_id WHERE c.name = 'FREEPDB1' AND s.type = 'USER';" | docker exec -i oralab-26ai sqlplus -s / as sysdba; } | tee "$EVID_LAB6/script/$(ts)_02x-estados-previo.script.log"
+```
+- **Dónde lo usé (parte, script o pregunta): ** C.2
+- **Propósito (para qué lo necesitaba):** comprobar en que afecta si se reinicia la base de datos
+- **Qué hace (con mis palabras; línea a línea si es SQL corto): ** 
+es para comprobar si es posible cerrar y luego reiniciar la base de datos sin que afecte a los clientes. La primera se comprueba que este guardado el estado de apertura, la segunda que no hay usuarios conectados.
+- **Evidencia de ejecución (archivo de docs/bitacora/lab6/evidencia con mi cabecera):** docs/bitacora/lab6/evidencia/script/20261202T175220Z_02x-estados-previo.script.log
+
+## Entrada 10
+- **Herramienta:** Claude
+- **Prompt (literal, copiado tal cual):**
+```text
+(sin texto: envié las capturas de la salida de 02-estados-pdb.sh)
+```
+- **Código recibido (el fragmento, o la ruta del archivo donde está):**
+```bash
+bash scripts/ops/ro.sh scripts/lab6/02x-ventana-arranque.sql | tee "$EVID_LAB6/script/$(ts)_02x-ventana-arranque.script.log"
+```
+- **Dónde lo usé (parte, script o pregunta): ** C.3
+- **Propósito (para qué lo necesitaba):** Es una segunda comprobación a la validación 
+- **Qué hace (con mis palabras; línea a línea si es SQL corto): ** 
+1. SESSIONTIMEZONE zona en la que se encuentra la sesión, DBTIMEZONE la zona de la db o la base,STARTUP_TIME fecha sin hora y STARTUP_TIME la zona en la que esta el servidor
+2. Errores de los últmimos 30 minutos
+
+- **Evidencia de ejecución (archivo de docs/bitacora/lab6/evidencia con mi cabecera):** docs/bitacora/lab6/evidencia/script/20261202T181154Z_02x-ventana-arranque.script.log

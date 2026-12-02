@@ -1,0 +1,10 @@
+== EVIDENCIA alumno=E007 hora=2026-12-02T17:52:20Z origen=02x-estados-previo
+== EVIDENCIA contenedor=459c04bb7fae dbid=1509902213 arranque=2026-12-02T15:19:13 scn=8403312
+
+CON_NAME     STATE
+------------ ----------
+FREEPDB1     OPEN
+
+SESIONES_USUARIO_FREEPDB1
+-------------------------
+			0

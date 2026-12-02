@@ -1,0 +1,10 @@
+== EVIDENCIA alumno=E007 hora=2026-12-02T17:48:50Z origen=02x-spfile-previo
+== EVIDENCIA contenedor=459c04bb7fae dbid=1509902213 arranque=2026-12-02T15:19:13 scn=8402937
+
+NAME			     VALUE		  ISSPEC
+---------------------------- -------------------- ------
+db_files		     (sin fijar)	  FALSE
+processes		     200		  TRUE
+resumable_timeout	     (sin fijar)	  FALSE
+sort_area_size		     (sin fijar)	  FALSE
+undo_retention		     (sin fijar)	  FALSE
