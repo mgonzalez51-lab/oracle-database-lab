@@ -229,3 +229,26 @@ bash scripts/ops/sysdba.sh scripts/lab6/03x-previo.sql "$EVID_LAB6/script/$(ts)_
 4. DBA_CONSTRAINTS con CONSTRAINT_TYPE = 'C' son las reglas CHECK; SEARCH_CONDITION_VC es su condición en texto, se excluyen las de IS NOT NULL.
 
 - **Evidencia de ejecución (archivo de docs/bitacora/lab6/evidencia con mi cabecera):** docs/bitacora/lab6/evidencia/script/20261202T190944Z_03x-previo.script.log
+
+# Apartado E
+
+## Entrada 12
+- **Herramienta:** Claude
+- **Prompt (literal, copiado tal cual):**
+```text
+(sin texto: envié la captura del commit de la Parte D)
+```
+- **Código recibido (el fragmento, o la ruta del archivo donde está):**
+```bash
+bash scripts/ops/sysdba.sh scripts/lab6/04x-bloques-pedido.sql "$EVID_LAB6/script/$(ts)_04x-bloques-pedido.script.log"
+```
+- **Dónde lo usé (parte, script o pregunta): ** E.3, interpretar el delta
+- **Propósito (para qué lo necesitaba):** En vez de copiar sin explicar el número de lecturas por recorrido he preferido comprobar de donde sale
+- **Qué hace (con mis palabras; línea a línea si es SQL corto): ** 
+1. ls "$EVID_LAB6"/script/*_04* nombre del script como en los demás aprtados
+2. DBA_TABLES.BLOCKS: cantidad de bloques que estan po debajo de la HWM según los números de las estadisticas
+3. NUM_ROWS: filas
+4. LAST_ANALYZED: en que momento han sido analizadas
+5. DBA_SEGMENTS.BLOCKS: los difrentes bloques que estan asignados al segmento, se unen por propietario y por el nombre.
+
+- **Evidencia de ejecución (archivo de docs/bitacora/lab6/evidencia con mi cabecera):** docs/bitacora/lab6/evidencia/script/20261202T193330Z_04x-bloques-pedido.script.log

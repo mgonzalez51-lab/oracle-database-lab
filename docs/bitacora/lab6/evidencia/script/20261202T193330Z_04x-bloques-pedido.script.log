@@ -1,0 +1,7 @@
+== EVIDENCIA alumno=E007 hora=2026-12-02T19:33:30Z origen=04x-bloques-pedido
+== EVIDENCIA contenedor=459c04bb7fae dbid=1509902213 arranque=2026-12-02T17:52:55 scn=8420346
+== Bloques de TIENDASUR.PEDIDO: estadisticas (hasta la HWM) y segmento (asignados) ==
+
+  NUM_ROWS BLOQUES_HASTA_HWM BLOQUES_SEGMENTO ESTADISTICAS_DEL
+---------- ----------------- ---------------- ----------------
+   1000000		5376		 5376 2026-11-29 09:03
