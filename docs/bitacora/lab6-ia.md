@@ -1,0 +1,115 @@
+He leído la política de uso de IA de la asignatura.
+
+# Declaración de uso de IA · Lab 6 · E007
+
+<!--
+CÓMO SE RELLENA (léelo y borra este comentario si quieres; el script de evaluación lo ignora)
+- La PRIMERA línea es obligatoria y no se toca: «He leído la política de uso de IA de la asignatura.»
+- Copia este archivo como docs/bitacora/lab6-ia.md (junto a lab6-respuestas.md) y pon tu código en el título.
+  Cada laboratorio tiene el suyo: en el Lab 7 será docs/bitacora/lab7-ia.md.
+- Si NO has usado IA: deja solo la línea «No he usado IA.» y borra la entrada de ejemplo.
+- Si la has usado: borra la línea «No he usado IA.» y escribe UNA entrada por cada uso, con los 7 campos.
+  Un campo vacío es una entrada incompleta (D3: −0,5 por entrada).
+- Preguntar a la IA como tutor o corregir la ortografía de un texto propio está permitido: decláralo también.
+  Si no copiaste código, escribe «no aplica» en «Código recibido» y en «Evidencia de ejecución» (no cuentan como vacíos).
+  Los demás campos son siempre obligatorios.
+- Una entrada con TODOS los campos vacíos (la de ejemplo sin tocar) no cuenta: se ignora.
+- El código copiado de una IA puntúa si lo EJECUTAS en tu contenedor, lo EXPLICAS con tus palabras,
+  dices para qué lo usaste y adjuntas aquí el código y el prompt LITERAL.
+-->
+
+Si he usado IA.
+
+# Apartado A
+
+## Entrada 1
+- **Herramienta:** Claude
+- **Prompt (literal, copiado tal cual):**
+```vamos a empezar la práctica desde 0 quiero que tengamos en cuenta lo que se comenta en la rúbrica de evaluación, lo que vamos a hacer es que me vas a guiar en la práctica siguiendo los pasado del pdf y explicándome lo pasos adicionales que harías para entender todo lo que se esta haciendo con el comando que se podría ejecutar y el porque luego yo decidiré como hago esos pasos adicionales ya que siguiendo lo que se dice sobre el uso de la ia es como se tiene que hacer pero así lo hago de forma interactiva.
+
+```
+- **Código recibido (el fragmento, o la ruta del archivo donde está):**
+```bash
+git log --oneline --decorate -5
+docker ps --filter name=oralab-26ai --format '{{.Names}} {{.Status}}'
+ls -1d backups/*
+
+```
+- **Dónde lo usé (parte, script o pregunta): ** A.1
+- **Propósito (para qué lo necesitaba):** He querido ir un poco más allá en las comprobaciones iniciales y he usado esos 3 comandos para comprobar que la práctica en git esta en el punto de partida, que el contenedor docker esta sano y para cumplir con lo requerimientos de seguridad saber que posible backup tendria.
+- **Qué hace (con mis palabras; línea a línea si es SQL corto): ** 1.hace un confirmación de que la rama main esta situada en merge de Lab5, 2.únicamente verifica que el contenedor esta sano, 3.me devuelve los diferentes puntos de guardado por si tuviera que volver a atrás por algún fallo o perdida importante por seguridad.
+- **Evidencia de ejecución (archivo de docs/bitacora/lab6/evidencia con mi cabecera):** docs/bitacora/lab6/evidencia/script/20261201T075700Z_00x-punto-partida.script.log
+
+## Entrada 2
+- **Herramienta:** Claude
+- **Prompt (literal, copiado tal cual):**
+```Captura.
+
+```
+- **Código recibido (el fragmento, o la ruta del archivo donde está):**
+```bash
+cp -r ~/kit-lab6/repo-kit/{scripts,config,docs} .
+git status --short
+git diff --stat
+git diff scripts/ops/ro.sh
+echo "$EVID_LAB6"; type ts
+```
+- **Dónde lo usé (parte, script o pregunta): ** A.2
+- **Propósito (para qué lo necesitaba):** El primero para copiar el contenido del kit mediante comando, los demás comprobaciones previas y posteriores de los commits que van un poco más alla de la práctica.
+- **Qué hace (con mis palabras; línea a línea si es SQL corto): ** 1. copia todo el contenido del kit y lo pone en el repositorio, 2. es información sobre lo que va a quitar o modificar el kit antes de que se realice el commit, 3. sobre cada archivo dice las lineas que se eliminan y las que se añaden, es decir los cambios, 4. comando que usaremos bastante ya que genera la carpeta spool en la que se almacenan los cambios pendientes de procesar y así se ven los cambios más linea por linea, 5. el primero se usa para verificar que la variable contiene las evidencias y el segundo para comprobar que se carga sobre la sesión actual
+- **Evidencia de ejecución (archivo de docs/bitacora/lab6/evidencia con mi cabecera):** docs/bitacora/lab6/evidencia/script/20261201T075700Z_00x-punto-partida.script.log
+
+## Entrada 3
+- **Herramienta:** Claude
+- **Prompt (literal, copiado tal cual):**
+```Captura.
+
+```
+- **Código recibido (el fragmento, o la ruta del archivo donde está):**
+```bash
+git check-ignore -v config/.env
+git check-ignore login.sql || echo "login.sql SÍ se versiona"
+docker exec oralab-26ai tail -6 /opt/oracle/product/26ai/dbhomeFree/sqlplus/admin/glogin.sql
+( . config/.env; for v in APP_ACADEMIA_PWD ANA_GARCIA_PWD; do p="${!v}"; [[ ${#p} -ge 12 && $p =~ [A-Z] && $p =~ [a-z] && $p =~ [0-9] && $p =~ [^A-Za-z0-9] && $p != *\"* ]] && echo "$v: cumple" || echo "$v: REVISAR"; done )
+```
+- **Dónde lo usé (parte, script o pregunta): ** A.3
+- **Propósito (para qué lo necesitaba):** verificación de que la contraseña cumple con la estructura de seguridad, verificar que no hay credenciales en .env como dicen las buenas prácticas, asegurar que no haya archivos en ignore que se tienen que versionar y ver que se ha escrito en glogin.sql
+- **Qué hace (con mis palabras; línea a línea si es SQL corto): ** 1. es mejor saber si los credenciales que he puesto cumplen antes de avanzar en la práctica, 2. importante por seguridad que no se suba ningún credencial a github (buenas prácticas), 3. hay que asegurar que se deplegan los archivos y carpetas importantes, 4. se va a usar glogin así que es importante saber lo que escribe en docker
+- **Evidencia de ejecución (archivo de docs/bitacora/lab6/evidencia con mi cabecera):** docs/bitacora/lab6/evidencia/script/20261201T080025Z_00x-secretos.script.log
+
+## Entrada 4
+- **Herramienta:** Claude
+- **Prompt (literal, copiado tal cual):**
+```Captura.
+
+```
+- **Código recibido (el fragmento, o la ruta del archivo donde está):**
+```bash
+head -3 docs/bitacora/lab6-ia.md
+git ls-files | grep -E '^(\.claude/|CLAUDE\.md|AGENTS\.md|\.cursor/)' || echo "Ninguno versionado"
+git log --all --format='%(trailers:key=Co-authored-by)' | grep -i -E 'claude|copilot|codex|cursor|gpt' || echo "Historial sin coautores de IA"
+python3 scripts/ops/autoria.py --alumno "$(set -a; . config/.env >/dev/null 2>&1; printf '%s' "$ESTUDIANTE")"
+```
+- **Dónde lo usé (parte, script o pregunta): ** A.4
+- **Propósito (para qué lo necesitaba):** comprobar que le cabezado se ha redactado bien en la bitacora de uso de ia, comprobar existencia archivos de ia nativos, asegurar que no hay coautores, pasar el corrector. Comprobaciones iniciales básicamente.
+- **Qué hace (con mis palabras; línea a línea si es SQL corto): ** 1. Lo uso para verificar que se ha cambiado correctamente el cabecero con mi código E007 como se me dio en el campus, 2. asegurarme de que no existe ningún archivo de IA nativo tipo .claude, claude.md etc..., 3. asegurarme de que no hay coautores de IA aunque no los he usado como tal, 4. Pasar el script que se ha facilitado de autoria para asegurame de que este todo correcto.
+- **Evidencia de ejecución (archivo de docs/bitacora/lab6/evidencia con mi cabecera):** docs/bitacora/lab6/evidencia/script/20261202T151423Z_00x-agentes.script.log
+
+## Entrada 5
+- **Herramienta:** Claude
+- **Prompt (literal, copiado tal cual):**
+```Captura.
+
+```
+- **Código recibido (el fragmento, o la ruta del archivo donde está):**
+```bash
+B=$(ls -d backups/*_lab6-inicio | tail -1)
+(cd "$B" && sha256sum --check SHA256SUMS)
+du -sh backups/*_lab6-inicio
+grep -c '^FILE' "$B/inventario.txt"
+docker exec oralab-26ai du -sh /opt/oracle/oradata/* /opt/oracle/oradata/FREE/* 2>/dev/null | sort -h | tail -8
+```
+- **Dónde lo usé (parte, script o pregunta): ** A.5
+- **Propósito (para qué lo necesitaba):** hacer un comprobación general de la copia de docker y dar una explicación de su creciemiento.
+- **Qué hace (con mis palabras; línea a línea si es SQL corto): ** 1. hace un listado de las copias que hay pero no entra en ellas y se guarda en la variable la más reciente porque le nombre empieza por fecha, 2. se comprueba la huella SHA-256 que tiene cada archivo y lo compara con la anterior, 3. es una comparación del tamaño y com ha crecido, 4. se usa para ver la cantidad de veces que que hay una linea que empieza por FILE en el inventario, 5. es para comprobar el tamaño de las carpetas y archivos se miran los 8 mayores para saber donde esta el crecimiento en el contenedor y ver si tiene sentido que en ese caso si porque es el archivelog
+- **Evidencia de ejecución (archivo de docs/bitacora/lab6/evidencia con mi cabecera):** 20261202T163547Z_00x-verificar-copia.script.log

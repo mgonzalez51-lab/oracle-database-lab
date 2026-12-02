@@ -1,0 +1,12 @@
+== EVIDENCIA alumno=E007 hora=2026-12-02T16:35:47Z origen=00x-verificar-copia
+== EVIDENCIA contenedor=459c04bb7fae dbid=1509902213 arranque=2026-12-02T15:19:13 scn=8396713
+./extras.lst: OK
+./inventario.txt: OK
+./manifiesto.txt: OK
+./volumen.tar.gz: OK
+820M	backups/20261129T105831Z_lab6-inicio
+1.2G	backups/20261202T151624Z_lab6-inicio
+31
+127M	/opt/oracle/oradata/dbconfig
+2.1G	/opt/oracle/oradata/fra
+6.4G	/opt/oracle/oradata/FREE
