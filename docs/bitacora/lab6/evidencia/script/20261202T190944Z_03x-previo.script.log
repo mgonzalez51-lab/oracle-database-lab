@@ -1,0 +1,18 @@
+== EVIDENCIA alumno=E007 hora=2026-12-02T19:09:44Z origen=03x-previo
+== EVIDENCIA contenedor=459c04bb7fae dbid=1509902213 arranque=2026-12-02T17:52:55 scn=8418246
+== 1. Servicios que ya existen en FREEPDB1 ==
+
+NAME		 NETWORK_NAME
+---------------- ----------------
+FREEPDB1	 FREEPDB1
+== 2. Existe ya APP_ACADEMIA? (vacio = no) ==
+== 3. Fila 101 antes de la Parte D ==
+
+ESTUDIANTE_ID ESTADO
+------------- ------------
+	  101 ACTIVO
+== 4. Reglas CHECK de ACA_ESTUDIANTES (admite EGRESADO?) ==
+
+CONSTRAINT_NAME 	     REGLA
+---------------------------- ------------------------------------------------------------------------------------------
+CHK_ACA_ESTADO		     estado IN ('ACTIVO','INACTIVO','EGRESADO','SUSPENDIDO')

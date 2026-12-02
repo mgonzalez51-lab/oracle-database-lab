@@ -207,3 +207,25 @@ bash scripts/ops/ro.sh scripts/lab6/02x-ventana-arranque.sql | tee "$EVID_LAB6/s
 2. Errores de los últmimos 30 minutos
 
 - **Evidencia de ejecución (archivo de docs/bitacora/lab6/evidencia con mi cabecera):** docs/bitacora/lab6/evidencia/script/20261202T181154Z_02x-ventana-arranque.script.log
+
+# Apartado D
+
+## Entrada 11
+- **Herramienta:** Claude
+- **Prompt (literal, copiado tal cual):**
+```text
+(sin texto: envié la captura de autoria.py y del commit --amend de la Parte C)
+```
+- **Código recibido (el fragmento, o la ruta del archivo donde está):**
+```bash
+bash scripts/ops/sysdba.sh scripts/lab6/03x-previo.sql "$EVID_LAB6/script/$(ts)_03x-previo.script.log"
+```
+- **Dónde lo usé (parte, script o pregunta): ** D
+- **Propósito (para qué lo necesitaba):** Hacer una comprobación de que la base cumple con lo suponen que tiene los scripts además saber el estado de la fila 101 antes
+- **Qué hace (con mis palabras; línea a línea si es SQL corto): ** 
+1. ls "$EVID_LAB6"/script/*_03* nombre del script como en los demás aprtados
+2. ALTER SESSION SET CONTAINER = FREEPDB1: como dice el comando altera osea que cambiamos la PDB para ver sus servicios, usuarios y tablas porque SYSDBA entra ne la raíz
+3. ver el estado de la fila 101
+4. DBA_CONSTRAINTS con CONSTRAINT_TYPE = 'C' son las reglas CHECK; SEARCH_CONDITION_VC es su condición en texto, se excluyen las de IS NOT NULL.
+
+- **Evidencia de ejecución (archivo de docs/bitacora/lab6/evidencia con mi cabecera):** docs/bitacora/lab6/evidencia/script/20261202T190944Z_03x-previo.script.log
