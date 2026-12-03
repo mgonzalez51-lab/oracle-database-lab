@@ -252,3 +252,41 @@ bash scripts/ops/sysdba.sh scripts/lab6/04x-bloques-pedido.sql "$EVID_LAB6/scrip
 5. DBA_SEGMENTS.BLOCKS: los difrentes bloques que estan asignados al segmento, se unen por propietario y por el nombre.
 
 - **Evidencia de ejecución (archivo de docs/bitacora/lab6/evidencia con mi cabecera):** docs/bitacora/lab6/evidencia/script/20261202T193330Z_04x-bloques-pedido.script.log
+
+# Apartado F
+
+## Entrada 13
+- **Herramienta:** Claude
+- **Prompt (literal, copiado tal cual):**
+```text
+(sin texto: envié la captura del commit de la Parte E)
+```
+- **Código recibido (el fragmento, o la ruta del archivo donde está):**
+```bash
+bash scripts/ops/sysdba.sh scripts/lab6/05x-previo.sql "$EVID_LAB6/script/$(ts)_05x-previo.script.log"
+```
+- **Dónde lo usé (parte, script o pregunta): ** F, antes de scripts/lab6/05-almacenamiento.sql
+- **Propósito (para qué lo necesitaba):** Lo he usado para crear una datafile con una ruta fija y borrar CARGA_HIST si existiera porque en la parte F si se crea un redo y un FRA lleno daba un ora que no esperabamos
+- **Qué hace (con mis palabras; línea a línea si es SQL corto): ** 
+1. ls "$EVID_LAB6"/script/*_05* nombre del script como en los demás aprtados
+2. La primera consulta con V$RECOVERY_FILE_DEST nos dice el límite, el uso y lo que se puede recuperar de la FRA
+3. La segunda y la tercera que esta dentro de FREEPDB1 mira si un datafile con academia_hist en el nombre (DBA_DATA_FILES) o si existiera el tablaspace además mira si hay CARGA_HIST (DBA_USERS)
+
+- **Evidencia de ejecución (archivo de docs/bitacora/lab6/evidencia con mi cabecera):** docs/bitacora/lab6/evidencia/script/20261202T195835Z_05x-previo.script.log
+
+## Entrada 14
+- **Herramienta:** Claude
+- **Prompt (literal, copiado tal cual):**
+```text
+(sin texto: envié las capturas de 05x-previo y de 05-almacenamiento)
+```
+- **Código recibido (el fragmento, o la ruta del archivo donde está):**
+```bash
+bash scripts/ops/ro.sh scripts/lab6/05x-resumable-alert.sql | tee "$EVID_LAB6/script/$(ts)_05x-resumable-alert.script.log"
+```
+- **Dónde lo usé (parte, script o pregunta): ** F, antes de scripts/lab6/05-almacenamiento.sql
+- **Propósito (para qué lo necesitaba):** Ver un poco más alla en los logs que es lo que ha pasado
+- **Qué hace (con mis palabras; línea a línea si es SQL corto): ** 
+Lo que hace es leer la tabla que contiene el alert log V$DIAG_ALERT_EXT y toma los mensajes solo de los últimos 30 minutos.
+
+- **Evidencia de ejecución (archivo de docs/bitacora/lab6/evidencia con mi cabecera):** docs/bitacora/lab6/evidencia/script/20261202T200152Z_05x-resumable-alert.script.log

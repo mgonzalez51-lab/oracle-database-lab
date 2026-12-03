@@ -1,0 +1,8 @@
+== EVIDENCIA alumno=E007 hora=2026-12-02T20:01:52Z origen=05x-resumable-alert
+== EVIDENCIA contenedor=459c04bb7fae dbid=1509902213 arranque=2026-12-02T17:52:55 scn=8423908
+== Suspension y reanudacion de la carga en el alert log, con su hora exacta ==
+
+[1mHORA[m                              [1mMENSAJE[m                                                                   
+_________________________________ _________________________________________________________________________ 
+2026-12-02 20:00:44.997 +00:00    statement in resumable session 'carga-historico' was suspended due to     
+2026-12-02 20:00:59.004 +00:00    statement in resumable session 'carga-historico' was resumed              
