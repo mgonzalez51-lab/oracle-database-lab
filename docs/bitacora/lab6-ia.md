@@ -290,3 +290,42 @@ bash scripts/ops/ro.sh scripts/lab6/05x-resumable-alert.sql | tee "$EVID_LAB6/sc
 Lo que hace es leer la tabla que contiene el alert log V$DIAG_ALERT_EXT y toma los mensajes solo de los últimos 30 minutos.
 
 - **Evidencia de ejecución (archivo de docs/bitacora/lab6/evidencia con mi cabecera):** docs/bitacora/lab6/evidencia/script/20261202T200152Z_05x-resumable-alert.script.log
+
+## Apartado G
+
+## Entrada 15
+- **Herramienta:** Claude
+- **Prompt (literal, copiado tal cual):**
+```text
+(sin texto: envié la captura de autoria.py y del commit --amend de la Parte F)
+```
+- **Código recibido (el fragmento, o la ruta del archivo donde está):**
+```bash
+bash scripts/ops/sysdba.sh scripts/lab6/06x-deuda-antes.sql "$EVID_LAB6/script/$(ts)_06x-deuda-antes.script.log"
+```
+- **Dónde lo usé (parte, script o pregunta): ** G.1, antes de scripts/lab6/06-gobierno-acceso.sh
+- **Propósito (para qué lo necesitaba):** Saber antes de hacer nada la deuda de acceso para poder comparlo
+- **Qué hace (con mis palabras; línea a línea si es SQL corto): ** 
+1. Se consultan los roles, los sitemas directos y los privilegios de APP_ACADEMIA antes de hacer el apartado
+2. Saber si existian los roles ya de antes
+3. comprobar si existe ADMIN_ACADEMIA.ACA_ASIGNATURAS que luego se usará para la cascada
+
+- **Evidencia de ejecución (archivo de docs/bitacora/lab6/evidencia con mi cabecera):** docs/bitacora/lab6/evidencia/script/20261203T155537Z_06x-deuda-antes.script.log
+
+## Entrada 16
+- **Herramienta:** Claude
+- **Prompt (literal, copiado tal cual):**
+```text
+(sin texto: envié las capturas de 06x-deuda-antes, 06-gobierno-acceso y 06-probar-acceso)
+```
+- **Código recibido (el fragmento, o la ruta del archivo donde está):**
+```bash
+bash scripts/ops/sysdba.sh scripts/lab6/06x-auditoria.sql "$EVID_LAB6/script/$(ts)_06x-auditoria.script.log"
+```
+- **Dónde lo usé (parte, script o pregunta): ** G.1, antes de scripts/lab6/06-gobierno-acceso.sh
+- **Propósito (para qué lo necesitaba):** realizar una auditoria para saber que todo esta como se esperaba en la anterior.
+- **Qué hace (con mis palabras; línea a línea si es SQL corto): ** 
+1. se hace una lista de las políticas de auditoría que hay activas y se registran los exitos y los fallos
+2. se hace un filtro con ANA_GARCIA para comparar
+3. Alteraciones sobre ANA_GARCIA
+- **Evidencia de ejecución (archivo de docs/bitacora/lab6/evidencia con mi cabecera):** docs/bitacora/lab6/evidencia/script/20261203T155537Z_06x-deuda-antes.script.log

@@ -1,0 +1,38 @@
+== EVIDENCIA alumno=E007 hora=2026-12-03T15:59:48Z origen=06x-auditoria
+== EVIDENCIA contenedor=459c04bb7fae dbid=1509902213 arranque=2026-12-02T17:52:55 scn=8585596
+== 1. Politicas de auditoria unificada activas en FREEPDB1 ==
+
+POLICY_NAME		   ENABLED_OPTION  ENTITY_NAME	SUC FAI
+-------------------------- --------------- ------------ --- ---
+ORA$DICTIONARY_SENS_COL_AC BY USER	   ALL USERS	YES YES
+CESS
+
+ORA$DICTIONARY_SNET_RPC_AC BY USER	   ALL USERS	YES YES
+CESS
+
+ORA_DV_DEFAULT_PROTECTION  BY USER	   ALL USERS	YES YES
+ORA_DV_SCHEMA_CHANGES	   BY USER	   ALL USERS	YES YES
+ORA_LOGIN_LOGOUT	   BY USER	   ALL USERS	NO  YES
+ORA_SECURECONFIG	   BY USER	   ALL USERS	YES YES
+== 2. Conexiones de ANA_GARCIA en la ultima hora (1017 = contrasena erronea, 28000 = cuenta bloqueada) ==
+
+HORA	     DBUSERNAME   ACTION_NAME  RETURN_CODE OS_USERNAM USERHOST	     CLIENT_PROGRAM_NAME
+------------ ------------ ------------ ----------- ---------- -------------- ------------------------------
+15:57:15     ANA_GARCIA   LOGON 	      1017 oracle     459c04bb7fae   sqlplus@459c04bb7fae (TNS V1-V
+									     3)
+
+15:57:16     ANA_GARCIA   LOGON 	      1017 oracle     459c04bb7fae   sqlplus@459c04bb7fae (TNS V1-V
+									     3)
+
+15:57:17     ANA_GARCIA   LOGON 	      1017 oracle     459c04bb7fae   sqlplus@459c04bb7fae (TNS V1-V
+									     3)
+
+15:57:17     ANA_GARCIA   LOGON 	     28000 oracle     459c04bb7fae   sqlplus@459c04bb7fae (TNS V1-V
+									     3)
+
+== 3. Cambios sobre la cuenta ANA_GARCIA en la ultima hora (alta, desbloqueo) ==
+
+HORA	     DBUSERNAME   ACTION_NAME  OBJECT_NAME  RETURN_CODE
+------------ ------------ ------------ ------------ -----------
+15:55:52     SYS	  CREATE USER  ANA_GARCIA	      0
+15:57:17     SYS	  ALTER USER   ANA_GARCIA	      0

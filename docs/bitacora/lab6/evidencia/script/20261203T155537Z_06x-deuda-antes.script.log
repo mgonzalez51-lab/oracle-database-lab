@@ -1,0 +1,22 @@
+== EVIDENCIA alumno=E007 hora=2026-12-03T15:55:37Z origen=06x-deuda-antes
+== EVIDENCIA contenedor=459c04bb7fae dbid=1509902213 arranque=2026-12-02T17:52:55 scn=8585024
+== 1. Roles de APP_ACADEMIA antes de la Parte G (vacio = ninguno) ==
+== 2. Privilegios de objeto DIRECTOS de APP_ACADEMIA (la deuda) ==
+
+OWNER		 TABLE_NAME	    PRIVILEGE
+---------------- ------------------ ----------------
+ADMIN_ACADEMIA	 ACA_ESTUDIANTES    SELECT
+ADMIN_ACADEMIA	 ACA_ESTUDIANTES    UPDATE
+CARGA_HIST	 REGISTRO	    INSERT
+== 3. Privilegios de sistema DIRECTOS de APP_ACADEMIA ==
+
+PRIVILEGE
+----------------
+CREATE SESSION
+RESUMABLE
+== 4. Existen ya los roles, el perfil o los usuarios de la Parte G? (vacio = no) ==
+== 5. La tabla que usa la cascada de G.3 ==
+
+OWNER		 TABLE_NAME	      NUM_ROWS
+---------------- ------------------ ----------
+ADMIN_ACADEMIA	 ACA_ASIGNATURAS	    40
