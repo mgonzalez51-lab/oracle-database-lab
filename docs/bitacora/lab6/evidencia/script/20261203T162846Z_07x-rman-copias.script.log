@@ -1,0 +1,51 @@
+== EVIDENCIA alumno=E007 hora=2026-12-03T16:28:46Z origen=07x-rman-copias
+== EVIDENCIA contenedor=459c04bb7fae dbid=1509902213 arranque=2026-12-02T17:52:55 scn=8591193
+lrwxrwxrwx 1 oracle oinstall 37 Jul  5 22:02 /opt/oracle/product/26ai/dbhomeFree/dbs -> /opt/oracle/oradata/dbconfig/FREE/dbs
+
+Recovery Manager: Release 23.26.3.0.0 - Production on Thu Dec 3 16:28:46 2026
+Version 23.26.3.0.0
+
+Copyright (c) 1982, 2026, Oracle and/or its affiliates.  All rights reserved.
+
+connected to target database: FREE (DBID=1509902213)
+
+RMAN> SHOW CONTROLFILE AUTOBACKUP;
+using target database control file instead of recovery catalog
+RMAN configuration parameters for database with db_unique_name FREE are:
+CONFIGURE CONTROLFILE AUTOBACKUP ON; # default
+
+
+RMAN> LIST BACKUP OF DATABASE SUMMARY;
+
+List of Backups
+===============
+Key     TY LV S Device Type Completion Time #Pieces #Copies Compressed Tag
+------- -- -- - ----------- --------------- ------- ------- ---------- ---
+8       B  F  A DISK        23-NOV-26       1       1       NO         LAB5_SIMULACRO_D
+
+
+RMAN> LIST BACKUP OF ARCHIVELOG ALL SUMMARY;
+specification does not match any backup in the repository
+
+
+RMAN> LIST BACKUP OF CONTROLFILE SUMMARY;
+
+List of Backups
+===============
+Key     TY LV S Device Type Completion Time #Pieces #Copies Compressed Tag
+------- -- -- - ----------- --------------- ------- ------- ---------- ---
+1       B  F  A DISK        23-OCT-26       1       1       NO         TAG20261023T190618
+2       B  F  A DISK        14-NOV-26       1       1       NO         TAG20261114T170443
+3       B  F  A DISK        14-NOV-26       1       1       NO         TAG20261114T172343
+4       B  F  A DISK        14-NOV-26       1       1       NO         TAG20261114T182029
+5       B  F  A DISK        15-NOV-26       1       1       NO         TAG20261115T170353
+6       B  F  A DISK        23-NOV-26       1       1       NO         TAG20261123T160803
+7       B  F  A DISK        23-NOV-26       1       1       NO         TAG20261123T200331
+9       B  F  A DISK        23-NOV-26       1       1       NO         TAG20261123T201750
+10      B  F  A DISK        02-DEC-26       1       1       NO         TAG20261202T200758
+
+
+RMAN> EXIT
+
+
+Recovery Manager complete.

@@ -306,9 +306,10 @@ bash scripts/ops/sysdba.sh scripts/lab6/06x-deuda-antes.sql "$EVID_LAB6/script/$
 - **Dónde lo usé (parte, script o pregunta): ** G.1, antes de scripts/lab6/06-gobierno-acceso.sh
 - **Propósito (para qué lo necesitaba):** Saber antes de hacer nada la deuda de acceso para poder comparlo
 - **Qué hace (con mis palabras; línea a línea si es SQL corto): ** 
-1. Se consultan los roles, los sitemas directos y los privilegios de APP_ACADEMIA antes de hacer el apartado
-2. Saber si existian los roles ya de antes
-3. comprobar si existe ADMIN_ACADEMIA.ACA_ASIGNATURAS que luego se usará para la cascada
+1. ls "$EVID_LAB6"/script/*_06* nombre del script como en los demás aprtados
+2. Se consultan los roles, los sitemas directos y los privilegios de APP_ACADEMIA antes de hacer el apartado
+3. Saber si existian los roles ya de antes
+4. comprobar si existe ADMIN_ACADEMIA.ACA_ASIGNATURAS que luego se usará para la cascada
 
 - **Evidencia de ejecución (archivo de docs/bitacora/lab6/evidencia con mi cabecera):** docs/bitacora/lab6/evidencia/script/20261203T155537Z_06x-deuda-antes.script.log
 
@@ -328,4 +329,76 @@ bash scripts/ops/sysdba.sh scripts/lab6/06x-auditoria.sql "$EVID_LAB6/script/$(t
 1. se hace una lista de las políticas de auditoría que hay activas y se registran los exitos y los fallos
 2. se hace un filtro con ANA_GARCIA para comparar
 3. Alteraciones sobre ANA_GARCIA
-- **Evidencia de ejecución (archivo de docs/bitacora/lab6/evidencia con mi cabecera):** docs/bitacora/lab6/evidencia/script/20261203T155537Z_06x-deuda-antes.script.log
+- **Evidencia de ejecución (archivo de docs/bitacora/lab6/evidencia con mi cabecera):** docs/bitacora/lab6/evidencia/script/20261203T155948Z_06x-auditoria.script.log
+
+## Apartado H
+
+## Entrada 17
+- **Herramienta:** Claude
+- **Prompt (literal, copiado tal cual):**
+```text
+(sin texto: envié la captura del commit de la Parte G)
+```
+- **Código recibido (el fragmento, o la ruta del archivo donde está):**
+```bash
+bash scripts/ops/sysdba.sh scripts/lab6/07x-previo.sql "$EVID_LAB6/script/$(ts)_07x-previo.script.log"
+```
+- **Dónde lo usé (parte, script o pregunta): ** H.1, antes de scripts/lab6/07-objetos.sql
+- **Propósito (para qué lo necesitaba):** Asegurarme de que se conoce el estado actual del entorno y que esta preparado as`´i se que cambios ha hehco el apartado
+- **Qué hace (con mis palabras; línea a línea si es SQL corto): ** 
+1. ls "$EVID_LAB6"/script/*_07* nombre del script como en los demás apartados
+2. el parametro de la papelera es decir recyclebin que hay en el FREEPDB1
+3. ver que objetos estaban ya en la papelera de ADMIN_ACADEMIA 
+4. que objetos es decir cantidad de objetos son invalidos en el esquema
+5. ver si el propietario es de la tabla (ADMIN_ACADEMIA) es capaz de usar el espacio necesario para hacer una copia para ello lo vemos y sio tiene el provilegio.
+- **Evidencia de ejecución (archivo de docs/bitacora/lab6/evidencia con mi cabecera):** docs/bitacora/lab6/evidencia/script/20261203T162252Z_07x-previo.script.log
+
+## Entrada 18
+- **Herramienta:** Claude
+- **Prompt (literal, copiado tal cual):**
+```text
+(sin texto: envié las capturas de 07x-previo y de 07-objetos)
+```
+- **Código recibido (el fragmento, o la ruta del archivo donde está):**
+```bash
+{ bash scripts/ops/cabecera.sh 07x-rman-politica; docker exec -i oralab-26ai rman target / <<'RMAN'
+SHOW RETENTION POLICY;
+SHOW ARCHIVELOG DELETION POLICY;
+LIST BACKUP SUMMARY;
+EXIT
+RMAN
+} | tee "$EVID_LAB6/script/$(ts)_07x-rman-politica.script.log"
+```
+- **Dónde lo usé (parte, script o pregunta): ** H.3, inventario de archivos críticos (FRA y copias)
+- **Propósito (para qué lo necesitaba):** Saber  porque esta aumentando el tamaño ocupado en la FRA y también la política de seguridad de Oracle
+- **Qué hace (con mis palabras; línea a línea si es SQL corto): ** 
+1. rman target /: Conecta a la herramienta de recuperación para saber como se están gestionando las copias de seguridad
+2. SHOW y LIST: son comandos de lectura para ver y listar
+- **Evidencia de ejecución (archivo de docs/bitacora/lab6/evidencia con mi cabecera):** docs/bitacora/lab6/evidencia/script/20261203T162607Z_07x-rman-politica.script.log
+
+## Entrada 19
+- **Herramienta:** Claude
+- **Prompt (literal, copiado tal cual):**
+```text
+(sin texto: envié las capturas de 07-memoria, 07-archivos-criticos, 07x-rman-politica y 07-adr-trazas)
+```
+- **Código recibido (el fragmento, o la ruta del archivo donde está):**
+```bash
+{ bash scripts/ops/cabecera.sh 07x-rman-copias; docker exec oralab-26ai ls -ld /opt/oracle/product/26ai/dbhomeFree/dbs; docker exec -i oralab-26ai rman target / <<'RMAN'
+SHOW CONTROLFILE AUTOBACKUP;
+LIST BACKUP OF DATABASE SUMMARY;
+LIST BACKUP OF ARCHIVELOG ALL SUMMARY;
+LIST BACKUP OF CONTROLFILE SUMMARY;
+EXIT
+RMAN
+} | tee "$EVID_LAB6/script/$(ts)_07x-rman-copias.script.log"
+```
+- **Dónde lo usé (parte, script o pregunta): ** H.3, interpretación de «¿Hay copia RMAN reciente?» y del ls de dbs
+- **Propósito (para qué lo necesitaba):** quiero tener conocimiento de donde están almacenados los archivos criticos de Oracle y saber ver la diferencia entre la copia de seguridad de toda la base de datos y la de archivos de configuración y control
+- **Qué hace (con mis palabras; línea a línea si es SQL corto): ** 
+1. ls -ld: enseña solo la entrada de dbs no su contenido
+2. SHOW CONTROLFILE AUTOBACKUP: después de cada cam,bio se hace una copia de seguridad minutos después, esto la muestra
+3. LIST BACKUP OF DATABASE SUMMARY: resumen de las copias de seguridad que tiene la base de datos
+4. LIST BACKUP OF ARCHIVELOG ALL SUMMARY: te deja ve rlas copias de seguridad que tienen los archivelogs
+5. LIST BACKUP OF CONTROLFILE SUMMARY: copias de seguridad del controlfile
+- **Evidencia de ejecución (archivo de docs/bitacora/lab6/evidencia con mi cabecera):** docs/bitacora/lab6/evidencia/script/20261203T162846Z_07x-rman-copias.script.log

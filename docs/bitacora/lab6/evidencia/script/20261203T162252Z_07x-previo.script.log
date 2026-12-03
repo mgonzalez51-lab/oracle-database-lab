@@ -1,0 +1,18 @@
+== EVIDENCIA alumno=E007 hora=2026-12-03T16:22:52Z origen=07x-previo
+== EVIDENCIA contenedor=459c04bb7fae dbid=1509902213 arranque=2026-12-02T17:52:55 scn=8588986
+== 1. Papelera activa en FREEPDB1? ==
+
+RECYCLEBIN
+------------------------------------------------------------------------------------------------------------------------------------------------------
+on
+== 2. Objetos que ADMIN_ACADEMIA ya tiene en la papelera ==
+
+EN_PAPELERA_ANTES
+-----------------
+		0
+== 3. Invalidos en los esquemas de negocio ANTES de la Parte H (vacio = ninguno) ==
+== 4. Donde ira la copia y quien la paga: tablespace por defecto y cuota de ADMIN_ACADEMIA ==
+
+USERNAME	 DEFAULT_TABLESPA CUOTA
+---------------- ---------------- --------------
+ADMIN_ACADEMIA	 TBS_ACADEMIA	  ILIMITADA
