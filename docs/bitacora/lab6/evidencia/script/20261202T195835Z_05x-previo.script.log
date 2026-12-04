@@ -1,0 +1,9 @@
+== EVIDENCIA alumno=E007 hora=2026-12-02T19:58:35Z origen=05x-previo
+== EVIDENCIA contenedor=459c04bb7fae dbid=1509902213 arranque=2026-12-02T17:52:55 scn=8422090
+== 1. FRA antes de la Parte F (desde la raiz) ==
+
+NAME			    LIMITE_MB	USADO_MB  PCT_USADO RECUPERABLE_MB
+-------------------------- ---------- ---------- ---------- --------------
+/opt/oracle/oradata/fra 	 4096	    2086       50.9		18
+== 2. Existe ya TBS_ACADEMIA_HIST o su datafile? (vacio = no) ==
+== 3. Existe ya CARGA_HIST? (el script lo borraria y lo crearia de nuevo; vacio = no) ==

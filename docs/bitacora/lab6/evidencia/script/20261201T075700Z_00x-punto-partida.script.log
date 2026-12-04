@@ -1,0 +1,34 @@
+== EVIDENCIA alumno=E007 hora=2026-12-01T07:57:01Z origen=00x-punto-partida
+== EVIDENCIA contenedor=459c04bb7fae dbid=1509902213 arranque=2026-11-29T11:00:26 scn=8176548
+b1ce57f (HEAD -> main, tag: lab5-final, origin/main, origin/HEAD) Merge pull request #10 from mgonzalez51-lab/chore/9-oracle-dba-workflow-ii
+0769ca3 docs(ops): add Lab 5 answers and game day retrospective
+2a4f16d test(ops): extend health check and add Lab 5 final verification
+36ca49a test(ops): run crash, control-file, dropped-table and lost-datafile drills
+25066de docs(db): measure LGWR and DBWn writes to show write-ahead logging
+oralab-26ai Up 45 hours (healthy)
+backups/20261113T184251Z_lab3-final
+backups/20261123T154610Z_lab4-final
+backups/20261123T191418Z_lab5-indices
+backups/20261123T202734Z_lab5-final
+backups/20261129T105831Z_lab6-inicio
+ M config/.env.example
+ M scripts/deployment/env/00-config.sh
+ M scripts/ops/backup-estado.sh
+ M scripts/ops/ro.sh
+ M scripts/ops/sysdba.sh
+?? docs/bitacora/lab6/
+?? docs/plantillas/
+?? scripts/lab6/
+?? scripts/ops/alumno.sh
+?? scripts/ops/app.sh
+?? scripts/ops/autoria.py
+?? scripts/ops/cabecera.sh
+?? scripts/ops/cabecera.sql
+?? scripts/ops/turno.sql
+?? scripts/ops/validar-arranque.sql
+ config/.env.example                 | 13 ++++++-------
+ scripts/deployment/env/00-config.sh | 16 +++++++---------
+ scripts/ops/backup-estado.sh        |  5 +++--
+ scripts/ops/ro.sh                   |  7 ++++---
+ scripts/ops/sysdba.sh               |  3 ++-
+ 5 files changed, 22 insertions(+), 22 deletions(-)

@@ -1,0 +1,27 @@
+== EVIDENCIA alumno=E007 hora=2026-12-02T16:55:52Z origen=01x-turno-detalle
+== EVIDENCIA contenedor=459c04bb7fae dbid=1509902213 arranque=2026-12-02T15:19:13 scn=8397686
+== 1. Errores ORA- de las ultimas 24 h, agrupados por codigo ==
+
+[1mCODIGO[m          [1mVECES[m [1mULTIMO[m              [1mEJEMPLO[m                                                                                       
+____________ ________ ___________________ _____________________________________________________________________________________________ 
+ORA-00800           2 2026-12-02 15:19    Errors in file /opt/oracle/diag/rdbms/free/FREE/trace/FREE_vktm_53.trc  (incident=28877) (    
+== 2. Fast Recovery Area: limite, uso y reparto por tipo de archivo ==
+
+[1mNAME[m                          [1mLIMITE_MB[m    [1mUSADO_MB[m    [1mRECUPERABLE_MB[m    [1mARCHIVOS[m 
+__________________________ ____________ ___________ _________________ ___________ 
+/opt/oracle/oradata/fra            4096        2086                18          23 
+
+[1mFILE_TYPE[m          [1mPCT_USADO[m    [1mPCT_RECUPERABLE[m    [1mARCHIVOS[m 
+_______________ ____________ __________________ ___________ 
+ARCHIVED LOG           49.56                  0          20 
+BACKUP PIECE            1.37               0.44           3 
+== 3. Ultimas 5 ejecuciones reales de AutoTask en FREEPDB1 ==
+
+[1mJOB_NAME[m                [1mSTATUS[m       [1mINICIO[m                 [1mMINUTOS[m 
+_______________________ ____________ ___________________ __________ 
+ORA$AT_SQ_SQL_SW_223    SUCCEEDED    2026-12-01 22:00             0 
+ORA$AT_SA_SPC_SY_222    SUCCEEDED    2026-12-01 22:00             0 
+ORA$AT_OS_OPT_SY_221    SUCCEEDED    2026-12-01 22:00             0 
+ORA$AT_SQ_SQL_SW_203    SUCCEEDED    2026-11-30 22:00             0 
+ORA$AT_OS_OPT_SY_201    SUCCEEDED    2026-11-30 22:00             0 
+(vacio en la 3 = AutoTask aun no ha corrido en FREEPDB1 dentro del historial guardado)

@@ -1,0 +1,17 @@
+== EVIDENCIA alumno=E007 hora=2026-12-02T18:11:54Z origen=02x-ventana-arranque
+== EVIDENCIA contenedor=459c04bb7fae dbid=1509902213 arranque=2026-12-02T17:52:55 scn=8412516
+== 1. Zona horaria de la sesion y del servidor ==
+
+[1mZONA_SESION[m      [1mZONA_BD[m    [1mARRANQUE[m               [1mAHORA_SERVIDOR[m                
+________________ __________ ______________________ _____________________________ 
+Europe/Madrid    +00:00     2026-12-02 17:52:55    2026-12-02 18:11:56 +00:00    
+== 2. Errores ORA- de los ultimos 30 minutos con su hora exacta y su zona ==
+
+[1mHORA[m                          [1mERROR[m        
+_____________________________ ____________ 
+2026-12-02 17:52:29 +00:00    ORA-65019    
+2026-12-02 17:52:29 +00:00    ORA-65019    
+2026-12-02 17:52:46 +00:00    ORA-00800    
+2026-12-02 17:52:46 +00:00    ORA-00800    
+2026-12-02 17:52:55 +00:00    ORA-00800    
+2026-12-02 17:52:56 +00:00    ORA-00800    
