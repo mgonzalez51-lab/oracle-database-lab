@@ -331,7 +331,7 @@ bash scripts/ops/sysdba.sh scripts/lab6/06x-auditoria.sql "$EVID_LAB6/script/$(t
 3. Alteraciones sobre ANA_GARCIA
 - **Evidencia de ejecución (archivo de docs/bitacora/lab6/evidencia con mi cabecera):** docs/bitacora/lab6/evidencia/script/20261203T155948Z_06x-auditoria.script.log
 
-## Apartado H
+# Apartado H
 
 ## Entrada 17
 - **Herramienta:** Claude
@@ -402,3 +402,58 @@ RMAN
 4. LIST BACKUP OF ARCHIVELOG ALL SUMMARY: te deja ve rlas copias de seguridad que tienen los archivelogs
 5. LIST BACKUP OF CONTROLFILE SUMMARY: copias de seguridad del controlfile
 - **Evidencia de ejecución (archivo de docs/bitacora/lab6/evidencia con mi cabecera):** docs/bitacora/lab6/evidencia/script/20261203T162846Z_07x-rman-copias.script.log
+
+# Apartado I
+
+## Entrada 20
+- **Herramienta:** Claude
+- **Prompt (literal, copiado tal cual):**
+```text
+(sin texto: envié la captura de autoria.py y del commit de la Parte H)
+```
+- **Código recibido (el fragmento, o la ruta del archivo donde está):**
+```bash
+bash scripts/lab6/08-guardia.sh incidente N | tee "$EVID_LAB6/script/$(ts)_08-incN-ticket.script.log"
+bash scripts/ops/app.sh scripts/lab6/08x-app-conecta.sql | tee "$EVID_LAB6/script/$(ts)_08x-app-incN.script.log"
+for f in "$EVID_LAB6"/script/*_08-incN-turno.script.log; do mv "$f" "${f/incN-turno/base-turno}"; done
+for f in "$EVID_LAB6"/script/*_08-diagnostico-incN.script.log; do mv "$f" "${f/diagnostico-incN/diagnostico-base}"; done
+```
+- **Dónde lo usé (parte, script o pregunta): ** H.3, interpretación de «¿Hay copia RMAN reciente?» y del ls de dbs
+- **Propósito (para qué lo necesitaba):** Es para guardar una evidencia de y poder docuemtar los incidentes así puedo demostrar que se han solucionado correctamente y reproducir los problemas desde la pespectiva d ela aplicación
+- **Qué hace (con mis palabras; línea a línea si es SQL corto): ** 
+Lo que he añadido aqui es simplemente el tee en esos scripts para guardar la evidencia.
+- **Evidencia de ejecución (archivo de docs/bitacora/lab6/evidencia con mi cabecera):** docs/bitacora/lab6/evidencia/script/20261203T202612Z_08x-app-inc1.script.log, docs/bitacora/lab6/evidencia/script/20261203T205136Z_08x-app-inc2.script.log, docs/bitacora/lab6/evidencia/script/20261204T181903Z_08x-app-inc3.script.log, docs/bitacora/lab6/evidencia/script/20261203T202156Z_08-inc1-ticket.script.log, docs/bitacora/lab6/evidencia/script/20261203T195810Z_08-base-turno.script.log
+
+## Entrada 21
+- **Herramienta:** Claude
+- **Prompt (literal, copiado tal cual):**
+```text
+(sin texto: envié las capturas de la validación del incidente 1 y del ticket y el diagnóstico del incidente 2)
+```
+- **Código recibido (el fragmento, o la ruta del archivo donde está):**
+```bash
+{ bash scripts/ops/cabecera.sh 08-inc2-listener; docker exec oralab-26ai lsnrctl status; } | tee "$EVID_LAB6/script/$(ts)_08-inc2-listener.script.log"
+```
+- **Dónde lo usé (parte, script o pregunta): ** I.3, diagnóstico del incidente 2 (INC-602)
+- **Propósito (para qué lo necesitaba):** Ver si el problema que teniamos era por el listener o el servicio
+- **Qué hace (con mis palabras; línea a línea si es SQL corto): ** 
+lsnrctl status: le hace la pregunta directamente al listener sobre que servicios conoce del contenedor y para que instancia y se guarda con tee como antes.
+- **Evidencia de ejecución (archivo de docs/bitacora/lab6/evidencia con mi cabecera):** docs/bitacora/lab6/evidencia/script/20261203T202802Z_08-inc2-listener.script.log
+
+## Entrada 22
+- **Herramienta:** Claude
+- **Prompt (literal, copiado tal cual):**
+```text
+(sin texto: envié las capturas del ticket, el diagnóstico y el síntoma del incidente 3)
+```
+- **Código recibido (el fragmento, o la ruta del archivo donde está):**
+```bash
+bash scripts/ops/sysdba.sh scripts/lab6/08x-auditoria-inc3.sql "$EVID_LAB6/script/$(ts)_08x-auditoria-inc3.script.log"
+```
+- **Dónde lo usé (parte, script o pregunta): ** I.4, diagnóstico del incidente 3 (INC-603)
+- **Propósito (para qué lo necesitaba):** Saber sobre el porque esta bloqueada la cuenta, cuando se ha hecho y quien ha sido antes de hacer nada
+- **Qué hace (con mis palabras; línea a línea si es SQL corto): ** 
+1. hace lo mismo que 06x-auditoria pero en las últimas 2 horas de APP_ACADEMIA
+2. la conexiones LOGON que ha tenido la app en las últimas dos horas
+3. Alteraciones de los usuarios en la app
+- **Evidencia de ejecución (archivo de docs/bitacora/lab6/evidencia con mi cabecera):** docs/bitacora/lab6/evidencia/script/20261203T202802Z_08-inc2-listener.script.log

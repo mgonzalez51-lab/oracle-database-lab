@@ -1,0 +1,14 @@
+== EVIDENCIA alumno=E007 hora=2026-12-04T18:03:37Z origen=08x-auditoria-inc3
+== EVIDENCIA contenedor=459c04bb7fae dbid=1509902213 arranque=2026-12-02T17:52:55 scn=8783416
+== 1. Intentos de conexion de APP_ACADEMIA en las ultimas 2 horas (1017 = contrasena erronea, 28000 = bloqueada) ==
+
+HORA	   RETURN_CODE OS_USERNAM USERHOST	 CLIENT_PROGRAM_NAME
+---------- ----------- ---------- -------------- ------------------------------
+18:02:07	 28000 mgon	  DonMiguelo	 SQLcl
+== 2. Cambios sobre la cuenta APP_ACADEMIA en las ultimas 2 horas: quien, desde donde y con que sentencia ==
+
+HORA	   DBUSERNAME	  ACTION_NAME  OS_USERNAM USERHOST	 CLIENT_PROGRAM_NAME		SQL_TEXT
+---------- -------------- ------------ ---------- -------------- ------------------------------ --------------------------------------------------
+18:02:01   SYS		  ALTER USER   oracle	  459c04bb7fae	 sqlplus@459c04bb7fae (TNS V1-V ALTER USER app_academia ACCOUNT LOCK
+								 3)
+
