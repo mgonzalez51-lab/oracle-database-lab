@@ -1,0 +1,42 @@
+== EVIDENCIA alumno=E007 hora=2026-12-12T16:50:22Z origen=t6/salud
+== EVIDENCIA contenedor=459c04bb7fae dbid=1509902213 arranque=2026-12-12T16:45:59 scn=11095417
+== 1 · Carga frente a capacidad: AAS por minuto (V$CON_SYSMETRIC_HISTORY) y CPU_COUNT ==
+
+MINUT        AAS
+----- ----------
+16:47        .88
+16:48          0
+16:49          0
+16:50          0
+
+SEMAFORO
+----------------------------------------------------------------------------------------------------
+VERDE    AAS máximo .9 con CPU_COUNT 2: hay holgura
+== 2 · En qué se va el tiempo (ASH, muestras de 1 s de sesiones activas de esta PDB) ==
+
+WAIT_CLASS     EVENTO                                     MUESTRAS    PCT
+-------------- ---------------------------------------- ---------- ------
+CPU            ON CPU                                           48   88.9
+Scheduler      resmgr:cpu quantum                                3    5.6
+User I/O       db file sequential read                           3    5.6
+== 3 · Quién lo consume: SQL_ID y módulo con más muestras ==
+
+SQL_ID        MODULE           ACTION           MUESTRAS    PCT TEXTO
+------------- ---------------- -------------- ---------- ------ --------------------------------------------
+9zpfyk0w1vxh4 DBMS_SCHEDULER   ORA$AT_OS_OPT_          6   11.3
+                               SY_301
+
+3xjw1ncw5vh27 DBMS_SCHEDULER   ORA$AT_SA_SPC_          2    3.8
+                               SY_302
+
+f6w8rqdkx0bnv dbms_stats: gath "SYS"."X$GWRRU          1    1.9 SELECT * FROM ( SELECT /*+ ordered use_nl(o
+              er table stats   RAC"
+
+f6w8rqdkx0bnv dbms_stats: gath "SYS"."X$ARCHI          1    1.9 SELECT * FROM ( SELECT /*+ ordered use_nl(o
+              er table stats   VED_LOG_CON_IN
+                               DEX"
+
+f6w8rqdkx0bnv dbms_stats: gath "SYS"."X$KEWCI          1    1.9 SELECT * FROM ( SELECT /*+ ordered use_nl(o
+              er table stats   MPSTGTB"
+
+-- Siguiente paso: con el SQL_ID de arriba, «t6 plan SQL_ID» (playbook PB-2). Con esperas de una sola clase, PB-1 rama 2.
