@@ -1,0 +1,22 @@
+== EVIDENCIA alumno=E007 hora=2026-12-12T18:56:53Z origen=t6/C13_provocar
+== EVIDENCIA contenedor=459c04bb7fae dbid=1509902213 arranque=2026-12-12T16:45:59 scn=11124705
+
+SYS@FREE> ALTER SESSION SET CONTAINER = FREEPDB1;
+
+Session altered.
+
+SYS@FREE> SET ECHO OFF
+
+PL/SQL procedure successfully completed.
+
+Table created.
+
+SYS@FREE> UPDATE t6.pedido SET estado = 'E' WHERE id_pedido IN (SELECT id_pedido FROM t6.c13_cambio);
+
+135277 rows updated.
+
+SYS@FREE> COMMIT;
+
+Commit complete.
+
+SYS@FREE> EXIT
