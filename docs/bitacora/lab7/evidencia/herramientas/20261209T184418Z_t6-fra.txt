@@ -1,0 +1,18 @@
+== EVIDENCIA alumno=E007 hora=2026-12-09T18:44:18Z origen=t6/fra
+== EVIDENCIA contenedor=459c04bb7fae dbid=1509902213 arranque=2026-12-09T18:37:58 scn=9842416
+FILE_TYPE		PCT_USADO   ARCHIVOS
+---------------------- ---------- ----------
+ARCHIVED LOG		    84.87	  29
+BACKUP PIECE		     1.81	   4
+ LIMITE_MB   USADO_MB	     PCT
+---------- ---------- ----------
+      4096	 3550	    86.7
+Borrando archivelogs de más de 1 hora (solo en el contenedor del aula: en producción se respaldan antes con RMAN).
+deleted archived log
+deleted archived log
+deleted archived log
+deleted archived log
+Deleted 28 objects
+'FRAUSADA:'||ROUND(100*SPACE_USED/SPACE_LIMIT,1)||'%'
+-----------------------------------------------------
+FRA usada: 2.3 %
