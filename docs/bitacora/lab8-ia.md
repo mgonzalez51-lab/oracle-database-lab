@@ -18,19 +18,19 @@ CÓMO SE RELLENA (léelo y borra este comentario si quieres; el script de evalua
   dices para qué lo usaste y adjuntas aquí el código y el prompt LITERAL.
 -->
 
-No he usado IA.
+Si he usado IA.
 
 ## Entrada 1
-- **Herramienta:** 
+- **Herramienta:** Claude
 - **Prompt (literal, copiado tal cual):**
 ```text
-
+Quiero que hagas de guia para ir diciendome que paso toca como si fueras el pdf pero también para entender los resultados obtenidos en cada apartado y el contexto inicial.
 ```
 - **Código recibido (el fragmento, o la ruta del archivo donde está):**
 ```sql
-
+no aplica
 ```
-- **Dónde lo usé (parte, script o pregunta):** 
-- **Propósito (para qué lo necesitaba):** 
-- **Qué hace (con mis palabras; línea a línea si es SQL corto):** 
-- **Evidencia de ejecución (archivo de docs/bitacora/lab8/evidencia con mi cabecera):** 
+- **Dónde lo usé (parte, script o pregunta):** Partes A, B y C, como guía para seguir el enunciado y el PPTX paso a paso
+- **Propósito (para qué lo necesitaba):** que me fuera diciendo en qué orden ejecutar las fases del kit (caso8, t8 e incidente8) y me explicara cómo leer las salidas de cara a las preguntas
+- **Qué hace (con mis palabras; línea a línea si es SQL corto):** no me dio código propio, las órdenes que ejecuté en los casos son las del kit y del enunciado (caso8 Cnn fase). Lo usé como tutor para entender cada salida, por ejemplo por qué el DELETE de C03 pedía S(4) o por qué TUNED_UNDORETENTION salía 67 con 900 de retención
+- **Evidencia de ejecución (archivo de docs/bitacora/lab8/evidencia con mi cabecera):** no aplica
